@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.venv/
+official_repo/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

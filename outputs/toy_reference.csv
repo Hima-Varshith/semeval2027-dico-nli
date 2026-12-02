@@ -1,0 +1,12 @@
+instance_id,pair_id,text1_lang,text2_lang,text1,text2,reverse_pair_id,label
+dico_phrasis_0000002__en-en__flipped,dico_phrasis_0000002,en,en,'s war shrine visit,'s shrine visit,dico_phrasis_0000002__en-en__original,FORWARD_ENTAILMENT
+dico_phrasis_0000002__en-en__original,dico_phrasis_0000002,en,en,'s shrine visit,'s war shrine visit,dico_phrasis_0000002__en-en__flipped,BACKWARD_ENTAILMENT
+dico_phrasis_0000641__en-en__flipped,dico_phrasis_0000641,en,en,In Bhutto Death,over Bhutto murder,dico_phrasis_0000641__en-en__original,EQUIVALENCE
+dico_phrasis_0000641__en-en__original,dico_phrasis_0000641,en,en,over Bhutto murder,In Bhutto Death,dico_phrasis_0000641__en-en__flipped,EQUIVALENCE
+dico_phrasis_0001323__en-en__flipped,dico_phrasis_0001323,en,en,wins Australian election,to Australia first election victory,dico_phrasis_0001323__en-en__original,BACKWARD_ENTAILMENT
+dico_phrasis_0001323__en-en__original,dico_phrasis_0001323,en,en,to Australia first election victory,wins Australian election,dico_phrasis_0001323__en-en__flipped,FORWARD_ENTAILMENT
+dico_phrasis_0001324__en-en__flipped,dico_phrasis_0001324,en,en,in Mediterranean,from deep Mediterranean Sea,dico_phrasis_0001324__en-en__original,BACKWARD_ENTAILMENT
+dico_phrasis_0001324__en-en__original,dico_phrasis_0001324,en,en,from deep Mediterranean Sea,in Mediterranean,dico_phrasis_0001324__en-en__flipped,FORWARD_ENTAILMENT
+dico_phrasis_0001346__en-en__flipped,dico_phrasis_0001346,en,en,London Marathon,Every London Marathon runner,dico_phrasis_0001346__en-en__original,BACKWARD_ENTAILMENT
+dico_phrasis_0001346__en-en__original,dico_phrasis_0001346,en,en,Every London Marathon runner,London Marathon,dico_phrasis_0001346__en-en__flipped,FORWARD_ENTAILMENT
+dico_phrasis_0001949__en-en__original,dico_phrasis_0001949,en,en,Syria opposition unity,Syria divided opposition,,NEGATIVE_OTHER

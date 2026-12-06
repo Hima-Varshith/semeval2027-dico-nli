@@ -43,7 +43,13 @@ The ensemble's paired HardCons interval versus the primary system includes zero,
 - [`part2_experiment_log.md`](part2_experiment_log.md): chronological decisions, configurations, paired comparisons, and issue history.
 - [`SEMEVAL_SUBMISSION.md`](SEMEVAL_SUBMISSION.md): future official test-time checklist. The official test submission has not been made.
 
-The notebook uses the [official task repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) at pinned commit `2c3e909bfa263a583976d30e2f3fcfc43fedff20`; its local checkout is ignored by Git. The notebook retains the successful experiment outputs, so a GPU is **not** needed to review results. Large trained weights are outside Git; see the handoff for reproduction limits.
+## Using the results
+
+- **Read the findings:** open the saved notebook outputs or the three `course_*.csv` tables. No training or GPU is needed.
+- **Rescore the primary system:** use the committed dev predictions in `outputs/predictions/` with the pinned official scorer. The committed train OOF and dev logits also support checking its decoding choices.
+- **Run models on new data:** download the pinned public backbones, follow the notebook's training settings, and save the resulting trained weights in a folder you choose. The repository contains settings and reported results, not final trained weight files. Encoder training can run on CPU slowly; the recorded LLM inference requires a suitable GPU.
+
+The notebook uses the [official task repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) at pinned commit `2c3e909bfa263a583976d30e2f3fcfc43fedff20`; its local checkout is ignored by Git.
 
 ## References
 

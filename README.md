@@ -47,6 +47,7 @@ The ensemble's paired HardCons interval versus the primary system includes zero,
 
 - **Read the findings:** open the saved notebook outputs or the three `course_*.csv` tables. No training or GPU is needed.
 - **Rescore the primary system:** use the committed dev predictions in `outputs/predictions/` with the pinned official scorer. The committed train OOF and dev logits also support checking its decoding choices.
+- **Reproduce experiments:** set the notebook to `reproduce` mode and run the relevant cells. They write generated CSVs to `outputs/logits/`, `outputs/predictions/`, and `outputs/results/` in the project folder on the machine running the kernel. Git does not commit those new files automatically.
 - **Run models on new data:** download the pinned public backbones, follow the notebook's training settings, and save the resulting trained weights in a folder you choose. The repository contains settings and reported results, not final trained weight files. Encoder training can run on CPU slowly; the recorded LLM inference requires a suitable GPU.
 
 The notebook uses the [official task repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) at pinned commit `2c3e909bfa263a583976d30e2f3fcfc43fedff20`; its local checkout is ignored by Git.

@@ -23,17 +23,27 @@ Given an ordered pair of short phrases, a system predicts one of four labels:
 | `EQUIVALENCE` | both imply each other | "a large house" → "a big house" |
 | `NEGATIVE_OTHER` | any other relation | "a black dog" → "a white cat" |
 
-Every pair also appears in reverse, and systems are scored on **Weighted F1**, **SoftCons**
-(are the two directions logically compatible?) and **HardCons** (are both directions correct?).
+Reversible relation pairs appear in both orders; `NEGATIVE_OTHER` items need not have a reverse partner. Systems are scored on **Weighted F1**, **SoftCons** (are the two directions of a reversible pair compatible?) and **HardCons** (are both directions correct?).
 
-## Planned approach
+## Current course results
 
-Our question: can we make an NLI model directionally consistent without hurting accuracy? We plan to compare:
+Our objective is to improve phrase-pair classification while preserving directional consistency. On **English Track 1 dev**, we compared a fine-tuned DeBERTa system, an NLI-pretrained backbone, consistency-loss training, a zero-shot LLM, and an exploratory probability ensemble. The primary system uses DeBERTa-v3-base, both-order logit averaging, and a train-OOF-selected NEG threshold of `0.75`.
 
-1. A fine-tuned encoder baseline (DeBERTa-v3)
-2. Joint decoding: picking the best logically valid label pair for both directions at inference time
-3. A consistency loss that penalizes incompatible predictions during training
-4. A zero-shot open-weight LLM
+| System | Weighted F1 | SoftCons | HardCons |
+| --- | ---: | ---: | ---: |
+| Primary DeBERTa system (five-seed mean) | 0.8245 | **0.9639** | 0.8881 |
+| Exploratory DeBERTa + NLI ensemble (five-seed mean) | **0.8445** | 0.9473 | **0.8895** |
+
+The ensemble's paired HardCons interval versus the primary system includes zero, while SoftCons falls; it did not replace the primary system. These are **development**, not official test, results. See the full eight-system table in [`outputs/results/course_summary_metrics.csv`](outputs/results/course_summary_metrics.csv).
+
+## Start here
+
+- [`companion.ipynb`](companion.ipynb): the complete workflow, saved outputs, and section summaries. A run-choice cell before Section 12 covers CPU/GPU and a user-selected backup folder; reading saved results needs no GPU.
+- [`part1_handoff.md`](part1_handoff.md) and [`part2_handoff.md`](part2_handoff.md): historical and final handoff notes, including methods, results, constraints, and reproduction guidance.
+- [`part2_experiment_log.md`](part2_experiment_log.md): chronological decisions, configurations, paired comparisons, and issue history.
+- [`SEMEVAL_SUBMISSION.md`](SEMEVAL_SUBMISSION.md): future official test-time checklist. The official test submission has not been made.
+
+The notebook uses the [official task repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) at pinned commit `2c3e909bfa263a583976d30e2f3fcfc43fedff20`; its local checkout is ignored by Git. The notebook retains the successful experiment outputs, so a GPU is **not** needed to review results. Large trained weights are outside Git; see the handoff for reproduction limits.
 
 ## References
 

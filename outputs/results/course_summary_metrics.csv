@@ -1,0 +1,9 @@
+system,runs,weighted_f1,soft_cons,hard_cons,source_cell
+"Consistency full",5,0.8250,0.9588,0.8874,41fdb484
+"LLM order-averaged",1,0.5929,0.9603,0.7040,41fdb484
+"Length + containment + overlap",1,0.5692,0.9025,0.6245,41fdb484
+"Length heuristic",1,0.4666,1.0000,0.6137,41fdb484
+"NLI full",5,0.8399,0.9422,0.8823,41fdb484
+"Part 1 + NLI ensemble",5,0.8445,0.9473,0.8895,41fdb484
+"Part 1 full",5,0.8245,0.9639,0.8881,41fdb484
+"Part 1 raw",5,0.8185,0.8838,0.8310,41fdb484

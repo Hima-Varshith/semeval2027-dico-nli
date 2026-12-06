@@ -202,6 +202,7 @@ cython_debug/
 #   and can be added to the global gitignore or merged into this file. However, if you prefer, you
 #   could uncomment the following to ignore the entire vscode folder
 # .vscode/
+.vscode/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
@@ -223,3 +224,10 @@ official_repo/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+.notebook_backups/
+part2_models/
+part2_checkpoints/
+part2_backup/
+outputs/checkpoints/
+outputs/models/
+*.safetensors

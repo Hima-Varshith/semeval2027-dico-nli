@@ -1,0 +1,5 @@
+system,wrong_rows_mean,eq_called_neg_mean,relation_called_neg_mean,neg_called_relation_mean,inconsistent_pairs_mean,hard_correct_pairs_mean,persistent_wrong_rows,persistent_inconsistent_pairs,source_cell
+part1_full,112.2,12.8,20.0,50.2,10.0,246.0,69,2,s16inventory
+nli_full,104.6,12.4,32.0,39.4,16.0,244.4,70,9,s16inventory
+consistency_full,112.2,14.4,22.8,49.8,11.4,245.8,71,2,s16inventory
+part1_nli_ensemble,101.2,12.8,29.2,40.0,14.6,246.4,72,9,s16inventory

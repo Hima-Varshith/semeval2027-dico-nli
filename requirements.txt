@@ -1,0 +1,11 @@
+# Versions used for the reported runs (Google Colab, T4 GPU)
+numpy
+pandas==2.2.3
+scikit-learn==1.6.1
+torch==2.14.1
+transformers==5.24.0
+sentencepiece==0.2.3
+protobuf==6.33.6
+accelerate==1.16.0
+huggingface_hub
+pytest

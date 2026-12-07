@@ -29,10 +29,29 @@ THRESHOLDS = np.round(np.arange(0.05, 0.951, 0.05), 2)
 
 
 def get_official_repo(path):
-    path = Path(path)
-    if not (path / "evaluation_functions").is_dir():
+    """Use only the recorded official checkout; never silently score with another revision."""
+    path = Path(path).resolve()
+    if not path.exists():
         subprocess.run(["git", "clone", "-q", OFFICIAL_REPO_URL, str(path)], check=True)
         subprocess.run(["git", "-C", str(path), "checkout", "-q", OFFICIAL_COMMIT], check=True)
+    if not (path / "evaluation_functions").is_dir():
+        raise RuntimeError(f"Official scorer is missing from {path}")
+    try:
+        top = subprocess.run(["git", "-C", str(path), "rev-parse", "--show-toplevel"],
+                             check=True, capture_output=True, text=True).stdout.strip()
+        head = subprocess.run(["git", "-C", str(path), "rev-parse", "HEAD"],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        changed = subprocess.run(["git", "-C", str(path), "status", "--porcelain", "--",
+                                  "evaluation_functions", "final_data"],
+                                 check=True, capture_output=True, text=True).stdout.strip()
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(f"Could not verify the official checkout at {path}") from exc
+    if Path(top).resolve() != path:
+        raise RuntimeError(f"{path} is not the root of the official Git checkout")
+    if head != OFFICIAL_COMMIT:
+        raise RuntimeError(f"Official checkout is at {head}; expected {OFFICIAL_COMMIT}")
+    if changed:
+        raise RuntimeError("Official scorer or data files have local changes; use a clean checkout")
     return path
 
 
@@ -59,6 +78,29 @@ def select_threshold(official_dir):
     sweep = {t: objective(ids_to_labels(predict_with_neg_threshold(original, swapped, t))) for t in THRESHOLDS}
     best = max(sweep, key=sweep.get)
     return best, sweep, argmax
+
+
+def score_committed_systems(official_dir, dev_ref_path):
+    """Rescore committed five-seed predictions and compare with the recorded table."""
+    systems = {
+        "Base full": "dev_deberta_base_neg_threshold_seed{seed}.csv",
+        "NLI full": "dev_nli_deberta_base_v1_neg_threshold_seed{seed}.csv",
+        "Consistency full": "dev_cons_deberta_base_lam0p1_v1_neg_threshold_seed{seed}.csv",
+        "Base + NLI ensemble": "dev_part1_nli_prob_ensemble_v1_seed{seed}.csv",
+    }
+    prediction_dir = ROOT / "outputs" / "predictions"
+    rows = []
+    for system, template in systems.items():
+        for seed in SEEDS:
+            path = prediction_dir / template.format(seed=seed)
+            rows.append({"system": system, **official_scores(path, dev_ref_path, official_dir)})
+    metrics = ["weighted_f1", "soft_cons", "hard_cons"]
+    actual = pd.DataFrame(rows).groupby("system", sort=False)[metrics].mean()
+    recorded = pd.read_csv(ROOT / "outputs" / "results" / "course_summary_metrics.csv")
+    recorded = recorded.set_index("system").loc[actual.index, metrics]
+    if not np.allclose(actual.to_numpy(), recorded.to_numpy(), rtol=0, atol=0.000051):
+        raise AssertionError("Committed prediction scores differ from course_summary_metrics.csv")
+    return actual
 
 
 def main():
@@ -99,6 +141,10 @@ def main():
     path = write_predictions(dev_ref["instance_id"], decode(original, swapped, "neg_threshold"), out / "ensemble.csv")
     print("Five-seed logit ensemble + threshold 0.75:",
           {k: round(v, 4) for k, v in official_scores(path, dev_ref_path, official_dir).items()})
+
+    # 5. independently rescore the later systems from their committed prediction files.
+    saved = score_committed_systems(official_dir, dev_ref_path)
+    print("\nCommitted five-seed systems (official scorer):\n" + saved.round(4).to_string())
 
 
 if __name__ == "__main__":

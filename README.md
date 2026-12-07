@@ -46,7 +46,7 @@ The ensemble's paired HardCons interval versus the primary system includes zero,
 ## Using the results
 
 - **Read the findings:** open the saved notebook outputs or the three `course_*.csv` tables. No training or GPU is needed.
-- **Rescore the primary system:** use the committed dev predictions in `outputs/predictions/` with the pinned official scorer. The committed train OOF and dev logits also support checking its decoding choices.
+- **Rescore saved systems:** use the committed dev predictions for the primary DeBERTa, NLI DeBERTa, consistency-trained DeBERTa, and their ensemble in `outputs/predictions/` with the pinned official scorer. The train OOF and dev logits used to derive these predictions are also committed. The consistency full and ensemble CSVs were regenerated from saved logits using the notebook's fixed rules; their scores match the recorded results. Qwen's per-example CSVs are not included.
 - **Reproduce experiments:** set the notebook to `reproduce` mode and run the relevant cells. They write generated CSVs to `outputs/logits/`, `outputs/predictions/`, and `outputs/results/` in the project folder on the machine running the kernel. Git does not commit those new files automatically.
 - **Run models on new data:** download the pinned public backbones, follow the notebook's training settings, and save the resulting trained weights in a folder you choose. The repository contains settings and reported results, not final trained weight files. Encoder training can run on CPU slowly; the recorded LLM inference requires a suitable GPU.
 

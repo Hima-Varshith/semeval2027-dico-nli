@@ -30,7 +30,7 @@
 - [ ] Keep a single-task system paper within **5 pages of main content for initial submission** or **6 pages for camera-ready**; references, acknowledgments, and appendices do not count toward these limits.
 - [ ] Verify and use the official ACL 2027 LaTeX style files for SemEval-2027, including any SemEval-specific formatting instructions, before submission.
 - [ ] Include both authors—Hima Varshith Reddy Paduru and Abhirama Karthikeya Mullapudi—and confirm each author's affiliation and author order before submission. The README identifies the University of Colorado Boulder as the course-project affiliation. Cite the official DiCo-NLI task-description paper once available; use a clearly marked placeholder citation until the organizers publish it.
-- [ ] Include the public project repository URL in the paper: [https://github.com/Hima-Varshith/semeval2027-dico-nli](https://github.com/Hima-Varshith/semeval2027-dico-nli).
+- [ ] Include the public project repository URL in the paper: [https://github.com/abhiram17-1289/semeval2027-dico-nli-group3](https://github.com/abhiram17-1289/semeval2027-dico-nli-group3).
 - [ ] Verify final deadlines, paper requirements, and organizer instructions against [SemEval's paper requirements](https://semeval.github.io/paper-requirements.html) and the current task announcements before submission.
 
 **References:** [official task and rules](https://inigolopezgazpio.net/SemEval-2027-Task-2-DiCo-NLI/), [official repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI), [`EXPERIMENTS.md`](EXPERIMENTS.md), and the [archived experiment records](docs/archive/README.md).

@@ -24,4 +24,13 @@
 - [ ] Report all three official metrics together: Weighted F1, SoftCons, HardCons. Document the scorer/version, model choices, folds, seeds, decoding, exploratory comparisons, and any external pretrained data or models. Disclose any LLM prompts or ensembling if used in a submitted system.
 - [ ] Keep `part2_handoff.md` and the course paper separate from the submission CSV. Update this checklist when official test instructions are published.
 
+### Official system paper details
+
+- [ ] Finalize the team name before submission and use the title format `Team Name at SemEval-2027 Task 2: Descriptive Title`.
+- [ ] Keep a single-task system paper within **5 pages of main content for initial submission** or **6 pages for camera-ready**; references, acknowledgments, and appendices do not count toward these limits.
+- [ ] Verify and use the official ACL 2027 LaTeX style files for SemEval-2027, including any SemEval-specific formatting instructions, before submission.
+- [ ] Include both authors—Hima Varshith Reddy Paduru and Abhirama Karthikeya Mullapudi—and confirm each author's affiliation and author order before submission. The README identifies the University of Colorado Boulder as the course-project affiliation. Cite the official DiCo-NLI task-description paper once available; use a clearly marked placeholder citation until the organizers publish it.
+- [ ] Include the public project repository URL in the paper: [https://github.com/Hima-Varshith/semeval2027-dico-nli](https://github.com/Hima-Varshith/semeval2027-dico-nli).
+- [ ] Verify final deadlines, paper requirements, and organizer instructions against [SemEval's paper requirements](https://semeval.github.io/paper-requirements.html) and the current task announcements before submission.
+
 **References:** [official task and rules](https://inigolopezgazpio.net/SemEval-2027-Task-2-DiCo-NLI/), [official repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI), `part1_handoff.md`, `part2_experiment_log.md`.

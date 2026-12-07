@@ -41,6 +41,9 @@ results; the official test set has not been released yet.
 
 ```
 dico_nli_track1.ipynb        full workflow with saved outputs (data checks → models → error analysis)
+EXPERIMENTS.md               methods, decisions, artifact map and reproducibility limits
+SEMEVAL_SUBMISSION.md         future official submission checklist
+docs/archive/                original handoffs and chronological decision log
 src/dico_nli/
     labels.py                label order and the reversal mapping
     data.py                  loading, validation, duplicate keys, grouped folds
@@ -51,6 +54,10 @@ scripts/reproduce_results.py re-scores the selected system from the committed lo
 tests/                       unit tests (decoding, data validation, metrics vs. official scorer)
 outputs/                     committed logits, predictions, run configs and result tables
 ```
+
+Committed logits and prediction CSVs cover the base DeBERTa, NLI DeBERTa, consistency-trained
+DeBERTa, and their ensemble. See [`EXPERIMENTS.md`](EXPERIMENTS.md) for the experiment decisions,
+artifact inventory, and details behind the results.
 
 ## Reproducing the results
 

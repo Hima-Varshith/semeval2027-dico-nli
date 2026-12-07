@@ -1,18 +1,18 @@
-# SemEval-2027 Task 2: DiCo-NLI (Group 3)
+# SemEval-2027 Task 2: DiCo-NLI
 
 Course project for **CSCI/LING 5832 Natural Language Processing**, University of Colorado Boulder.
 
-## Team - Group 3
+## Course team
 
 - Hima Varshith Reddy Paduru
 - Abhirama Karthikeya Mullapudi
 
 ## Task
 
-We are working on [SemEval-2027 Task 2: DiCo-NLI](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI)
+This repository studies [SemEval-2027 Task 2: DiCo-NLI](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI)
 (Directional Consistency in Fine-Grained Natural Language Inference).
 
-**Sub-tasks:** Track 1 (English). Track 4 (Mixed multilingual) is a stretch goal.
+**Scope:** Track 1 (English).
 
 Given an ordered pair of short phrases, a system predicts one of four labels:
 
@@ -52,9 +52,8 @@ The ensemble's paired HardCons interval versus the primary system includes zero,
 
 **Reproducibility note:** The primary DeBERTa runs retain their configurations, seeds, predictions, and logits, but their exact pretrained checkpoint revision was not pinned and their final trained weights were not saved. Their predictions can be rescored; retraining may produce different weights. The later model comparisons use pinned source revisions.
 
-The notebook uses the [official task repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) at pinned commit `2c3e909bfa263a583976d30e2f3fcfc43fedff20`; its local checkout is ignored by Git.
+The notebook pins the official task repository to commit `2c3e909bfa263a583976d30e2f3fcfc43fedff20`; its local checkout is ignored by Git.
 
 ## References
 
-- Task repository: https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI
 - Assessing Logical Consistency in Fine-Grained NLI (LREC 2026): https://lrec.elra.info/lrec2026-main-423

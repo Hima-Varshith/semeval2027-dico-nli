@@ -61,7 +61,7 @@ artifact inventory, and details behind the results.
 
 ## Reproducing the results
 
-No GPU is needed to check the reported numbers:
+No GPU is needed to reproduce the primary decoding or rescore the committed dev predictions:
 
 ```bash
 pip install -e ".[test]"
@@ -73,7 +73,9 @@ python scripts/reproduce_results.py --official-dir official_repo
 
 The script decodes the committed dev logits (raw, averaged, thresholded), scores them with the
 unmodified official scorer, re-selects the threshold on the training out-of-fold logits, and
-runs the paired bootstrap comparisons.
+runs the paired bootstrap comparisons. It also checks the committed NLI, consistency, and
+ensemble predictions against the recorded five-seed means. It verifies that the official
+repository is at the pinned commit with unchanged scorer and data files.
 
 To retrain, open `dico_nli_track1.ipynb`. Section 0 fetches the pinned official data; the run-choice
 cell before Section 12 sets CPU/GPU and a folder for model files. Install the training extras with

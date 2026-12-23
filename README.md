@@ -4,8 +4,7 @@ Abhirama Karthikeya Mullapudi and Hima Varshith Reddy Paduru, University of Colo
 (CSCI/LING 5832 Natural Language Processing)
 
 This repository contains our system for Track 1 (English) of
-[SemEval-2027 Task 2: DiCo-NLI](https://inigolopezgazpio.net/SemEval-2027-Task-2-DiCo-NLI/)
-([Official GitHub Repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI)).
+[SemEval-2027 Task 2: DiCo-NLI](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI).
 Given an ordered pair of short phrases, a system predicts one of four relations:
 
 | Label | Meaning | Example |
